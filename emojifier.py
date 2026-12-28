@@ -76,9 +76,6 @@ def emojify(word: str) -> str | None:
 					b[i] = (e, txt)
 					break
 
-	if b[0] is None:
-		return None
-
 	# Follow the trail from b[0] to reconstruct valid
 	# assignments for each span
 	def _recon(idx: int = 0) -> Iterable[str]:
@@ -87,7 +84,7 @@ def emojify(word: str) -> str | None:
 			idx += len(txt)
 			yield e
 
-	return ''.join(list(_recon()))
+	return None if b[0] is None else ''.join(list(_recon()))
 
 
 def main() -> None:
